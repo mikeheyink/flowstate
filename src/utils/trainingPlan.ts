@@ -585,6 +585,15 @@ const NECK_8: Block = {
   ],
 };
 
+// Week 9: the arm is still sore after six weeks and the isometrics weren't
+// getting done as an 'anytime' block (same lesson as the calves). So three
+// sets now sit inside every strength session, right after the warm-up, and
+// the daily anytime block stays for the other days.
+const ARM_IN_SESSION: Block = {
+  title: 'Right arm',
+  items: [{ ex: 'elbow-iso', sets: 3, hold: 30, rest: 20, note: '30% effort against the underside of a table. Pain 0–2/10.' }],
+};
+
 const CALF_7: Block = {
   title: 'Calf strength · now or evening',
   anytime: true,
@@ -1321,6 +1330,111 @@ export const SESSIONS: Session[] = [
       ARM_7,
     ],
   },
+
+  // ---- Week 9 · 30 Nov: back from being sick, team getaway --------------------
+  // Sick Wed–Fri of week 8 (missed Strength B, the Cooper test and Strength C),
+  // then two good long trail runs on 28–29 Nov. Strategy session all day Wed,
+  // year-end getaway at Rusty Gate Thu–Fri midday (team hike Thu), picnic Sat
+  // 15:00. The Cooper test moves to Saturday morning, the long run to Sunday.
+  {
+    id: '2026-11-30-strength-a', date: '2026-11-30', title: 'Strength A', kind: 'strength',
+    summary: 'First strength since last Monday. Same weights as the 23rd: after a week off and two long runs, the aim is clean, hard sets, not more load. The arm isometrics are part of the session now.',
+    blocks: [
+      WARM_UP_8,
+      ARM_IN_SESSION,
+      {
+        title: 'Strength A',
+        items: [
+          { ex: 'rfe-split-squat', sets: 3, reps: '10 / side · 3 s down', load: 'backpack · 16 kg', superset: 'a', note: 'The main event. If the legs are heavy from the weekend, do 8.' },
+          { ex: 'kb-row', sets: 3, reps: '12 · left arm only', load: '16 kg', rest: 60, superset: 'a' },
+          { ex: 'kb-swing', sets: 3, reps: '15 · left hand', load: '16 kg', superset: 'b' },
+          { ex: 'calf-single', sets: 3, reps: '12 / side', rest: 45, superset: 'b' },
+          { ex: 'side-plank', sets: 2, hold: 40, perSide: true, superset: 'c' },
+          { ex: 'pogo-hops', sets: 2, reps: '20 contacts', rest: 45, superset: 'c', note: 'Only if the right calf is loose. Otherwise skip.' },
+        ],
+      },
+      ARM_7,
+      NECK_8,
+    ],
+  },
+  {
+    id: '2026-12-01-run', date: '2026-12-01', title: 'Easy run + strides', kind: 'aerobic',
+    summary: '25 min easy, then 6 strides if the calf is loose. School drop at 7:30, so be out by 6:30. The strides are the point today, not the minutes.',
+    blocks: [
+      run(25),
+      { title: 'Strides · only if the calf is loose', items: [{ ex: 'strides', sets: 6, hold: 20, rest: 60, restLabel: 'Walk back' }] },
+      ARM_7,
+    ],
+  },
+  {
+    id: '2026-12-02-strength-b', date: '2026-12-02', title: 'Strength B', kind: 'strength',
+    summary: 'All-day strategy session from 8:00, so start by 6:45. Step-ups, hinge, calves. Keep two reps in the tank: the hike is tomorrow.',
+    blocks: [
+      WARM_UP_8,
+      ARM_IN_SESSION,
+      {
+        title: 'Strength B',
+        items: [
+          { ex: 'step-up', sets: 3, reps: '12 / side', load: 'backpack · 16 kg', superset: 'a' },
+          { ex: 'calf-single', sets: 3, reps: '10 / side', load: '16 kg · left hand', rest: 60, superset: 'a', note: 'Bodyweight if the right calf is tight.' },
+          { ex: 'kb-single-leg-rdl', sets: 3, reps: '8 / side', load: '16 kg', superset: 'b', note: 'Bell in the LEFT hand for both legs.' },
+          { ex: 'side-plank', sets: 3, hold: 35, perSide: true, rest: 45, superset: 'b' },
+          { ex: 'side-lying-adduction', sets: 2, reps: '12 / side', superset: 'c' },
+          { ex: 'calf-bent-knee', sets: 2, reps: '15', rest: 30, superset: 'c' },
+        ],
+      },
+      NECK_8,
+    ],
+  },
+  {
+    id: '2026-12-03-hike', date: '2026-12-03', title: 'Team hike · Rusty Gate', kind: 'aerobic',
+    summary: 'The year-end getaway. The hike is your aerobic session for the day, so enjoy it. Power-hike the climbs if you want work, and keep the right arm out of any scrambling, boosting or team games.',
+    blocks: [
+      { title: 'Hike', items: [{ ex: 'trail-long-run', hold: 120 * 60, note: 'Hike, don’t run. However long it is counts. Water and food as usual.' }] },
+      { ...ARM_7, title: 'Right arm · any table will do' },
+    ],
+  },
+  {
+    id: '2026-12-04-mobility', date: '2026-12-04', title: 'Mobility at the retreat', kind: 'mobility',
+    summary: 'No kit needed. Hips and mid-back before breakfast, then back to the office by midday. Easy on the drinks the night before: the Cooper test is Saturday morning.',
+    blocks: [
+      {
+        title: 'Mobility',
+        items: [
+          { ex: 'worlds-greatest-stretch', reps: '4 / side' },
+          { ex: 'hip-90-90', reps: '10' },
+          { ex: 'hip-flexor-stretch', hold: 60, perSide: true },
+          { ex: 'open-book', reps: '8 / side' },
+          { ex: 'thoracic-extension', reps: '5 × 3 levels', note: 'A rolled towel on the floor of the room.' },
+        ],
+      },
+      ARM_IN_SESSION,
+    ],
+  },
+  {
+    id: '2026-12-05-cooper', date: '2026-12-05', title: 'Cooper test', kind: 'test',
+    summary: 'The benchmark that got bumped by being sick: as far as you can in 12 minutes. Only if the right calf has been loose this week. Otherwise run 40 min easy. Picnic at 15:00, so this is a morning job.',
+    blocks: [
+      {
+        title: 'Warm-up',
+        items: [
+          { ex: 'easy-run', hold: 10 * 60, note: 'Very easy.' },
+          { ex: 'strides', sets: 4, hold: 20, rest: 60, restLabel: 'Walk back' },
+        ],
+      },
+      { title: 'Test', items: [{ ex: 'cooper-test', hold: 12 * 60, reps: 'metres · record' }] },
+      { title: 'Cool-down', items: [{ ex: 'easy-run', hold: 10 * 60, note: 'Jog or walk.' }] },
+      ARM_7,
+    ],
+  },
+  {
+    id: '2026-12-06-long', date: '2026-12-06', title: 'Long trail run + check-in', kind: 'aerobic',
+    summary: '90 min easy on trail, hiking the climbs. That’s the 19 Dec milestone, two weeks early, if it feels good. Then the weekly check-in: Cooper result, calf, arm, physio.',
+    blocks: [
+      { title: 'Trail', items: [{ ex: 'trail-long-run', hold: 90 * 60, note: 'Cut it to 70 min if Saturday’s test left the legs heavy.' }] },
+      ARM_7,
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1371,7 +1485,7 @@ export const WEEKS: Week[] = [
   W(6, 'foundation', 'Travelling', 'Still away. Finished with the standard 10 km trail in 1h10, feeling fit. The right calf tightened up.', ['Daily easy runs', 'Sun: 10 km trail, 1h10'], { km: '~30' }),
   W(7, 'foundation', 'Settle the calf, run the tests', 'Four runs instead of seven, so the right calf can settle. Strength restarts with power work. The week 1 tests finally happen. Get the arm and neck examined.', ['4 runs: 35 · 35 · 70 min trail · 25', 'Strength A & B: 4 sets, one-arm swings, adductors without a bench', 'Fri: baseline tests', 'Book the physio: right arm + neck', 'Neck routine before bed'], { km: '24–28' }),
   W(8, 'foundation', 'First benchmark', 'Cooper test on Thursday if the calf has settled. Three strength sessions. Long run up to 80 min.', ['4 runs: 30 + strides · Cooper test · 80 min trail · 30', 'Strides return', 'Strength A, B & C', 'Pogo hops back if the calf is loose'], { km: '26–30' }),
-  W(9, 'foundation', 'Fourth run', 'Add a short fourth easy run. Long run moves to the trails.', ['4 easy runs', 'Long run 75 min trail', 'Strength 2×'], { km: '26–28' }),
+  W(9, 'foundation', 'Back on track', 'Back from being sick, team getaway Thu–Fri. Two strength sessions, the delayed Cooper test, and a 90 min long run if it feels good.', ['Strength A & B, with the arm isometrics inside the session', 'Tue: easy run + strides', 'Thu: team hike at Rusty Gate', 'Sat: Cooper test', 'Sun: 90 min trail', 'Book the physio'], { km: '22–28' }),
   W(10, 'foundation', 'Easy hills', 'Rolling terrain at easy effort — walk the steep bits.', ['4 runs', 'Long run 80 min with climbing', 'Strength 2×'], { km: '28–32' }),
   W(11, 'foundation', '90 minutes', 'Longest run yet: 90 min easy on trail.', ['4 runs', 'Sat: 90 min trail long run', 'Strength 2×'], { km: '32–35' }),
   W(12, 'foundation', 'Holiday deload', 'Christmas week — keep moving, keep it light, enjoy it.', ['3 easy runs', 'Strength 1×', 'Family hikes count'], { km: '20–24', deload: true }),
@@ -1409,12 +1523,12 @@ export interface Milestone {
 export const MILESTONES: Milestone[] = [
   { id: 'calf-go', date: '2026-10-11', kind: 'test', title: 'Calf cleared', detail: '25 slow single-leg raises + 20 hops on the left, symptom-free → run-walk starts.' },
   { id: 'run-30', date: '2026-10-24', kind: 'run', title: '30 min continuous', detail: 'Easy pace, pain-free during and the next morning.' },
-  { id: 'physio', date: '2026-11-20', kind: 'health', title: 'Physio: right biceps + neck', detail: 'Overdue. The arm is no better four weeks on and the neck spasms at night. Ask whether the neck could be feeding the arm pain, and for an ultrasound of the distal biceps.' },
+  { id: 'physio', date: '2026-12-04', kind: 'health', title: 'Physio: right biceps + neck', detail: 'Overdue. The arm is still sore six weeks on and the neck spasms at night. Ask whether the neck could be feeding the arm pain, and for an ultrasound of the distal biceps.' },
   { id: 'baseline', date: '2026-11-20', kind: 'test', title: 'Baseline tests', detail: 'Sitting-rising, balance, knee-to-wall, calf raises, side plank. Push-ups wait for the arm.' },
-  { id: 'arm-curls', date: '2026-12-07', kind: 'health', title: 'Arm: light curls begin', detail: 'Moved back twice: the 22 Oct re-strain, then four weeks of lifting the twins. Physio first. Only when there’s no pain at rest, isometrics are pain-free and lifting the twins is ≤2/10. Slow hammer curls at 2–4 kg, then palm-up curls and slow lowering.' },
-  { id: 'arm-full', date: '2027-01-18', kind: 'health', title: 'Arm: hanging + pull-ups return', detail: 'Only after heavy slow curls and two-arm rows are pain-free with strength matching the left. No dead-hang contests before then.' },
+  { id: 'arm-curls', date: '2027-01-04', kind: 'health', title: 'Arm: light curls begin', detail: 'Moved back three times: the 22 Oct re-strain, the twins, then still sore at six weeks. Physio first. Only when there’s no pain at rest, isometrics are pain-free and lifting the twins is ≤2/10. Slow hammer curls at 2–4 kg, then palm-up curls and slow lowering.' },
+  { id: 'arm-full', date: '2027-02-08', kind: 'health', title: 'Arm: hanging + pull-ups return', detail: 'Only after heavy slow curls and two-arm rows are pain-free with strength matching the left. No dead-hang contests before then.' },
   { id: 'bloods', date: '2026-10-31', kind: 'health', title: 'Bloods: ApoB + Lp(a)', detail: 'Family cardiac history — Lp(a) is a once-in-a-lifetime test.' },
-  { id: 'cooper', date: '2026-11-26', kind: 'test', title: 'First fitness benchmark', detail: '12-min Cooper test (VO2max ≈ (m − 504.9) ÷ 44.73). Only once the right calf is loose in the mornings.' },
+  { id: 'cooper', date: '2026-12-05', kind: 'test', title: 'First fitness benchmark', detail: '12-min Cooper test (VO2max ≈ (m − 504.9) ÷ 44.73). Only once the right calf is loose in the mornings.' },
   { id: 'long-90', date: '2026-12-19', kind: 'run', title: '90 min trail run', detail: 'Easy effort, on trail, feeling good at the end.' },
   { id: 'decision', date: '2027-01-16', kind: 'decision', title: 'Choose the distance', detail: 'SDR36 or GCU65. Go for 65 if: 2 h long run comfortable, three weeks at 40+ km, zero niggles.' },
   { id: '5k-tt', date: '2027-02-06', kind: 'test', title: '5 km time trial', detail: 'Where is the speed? Sub-20 is the old benchmark.' },
