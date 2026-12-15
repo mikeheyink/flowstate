@@ -618,6 +618,8 @@ const ARM_10_ANYTIME: Block = { ...ARM_10, title: 'Right arm rehab · any time',
 // Two reps left in the tank on 10 / side at 16 kg (week 9): right where it should
 // be, so the load goes up and the reps stay.
 const PACK_10 = 'backpack · 16 kg + ~4 kg';
+// Week 11: add another bottle only if week 10's sets still left 3+ reps.
+const PACK_11 = 'backpack · 16 kg + 4–6 kg';
 
 const CALF_7: Block = {
   title: 'Calf strength · now or evening',
@@ -1569,6 +1571,90 @@ export const SESSIONS: Session[] = [
       ARM_10_ANYTIME,
     ],
   },
+
+  // ---- Week 11 · 14 Dec: last full week before the holidays ------------------
+  // Plan written Tue 15 Dec, so Monday is blank. Calendar: Tue 7:30 review then an
+  // in-person workshop all day; Wed clear; Thu meetings from 9:00; Fri clear
+  // until 9:00; Sat flight to Durban at 10:25. So strength moves to Wed and Fri,
+  // and the long run is Sunday in Durban: hot and humid, so go by effort.
+  {
+    id: '2026-12-15-run', date: '2026-12-15', title: 'Easy run', kind: 'aerobic',
+    summary: '30 min easy. Before the 7:30 review if you can, otherwise this evening after the workshop. A missed run today is no problem.',
+    blocks: [run(30), ARM_10_ANYTIME],
+  },
+  {
+    id: '2026-12-16-strength-a', date: '2026-12-16', title: 'Strength A', kind: 'strength',
+    summary: 'Same lifts. Add another bottle to the pack only if last week’s split squats still had 3 or more reps left. If two left, keep the load and aim for cleaner reps.',
+    blocks: [
+      WARM_UP_10,
+      ARM_10,
+      {
+        title: 'Strength A',
+        items: [
+          { ex: 'rfe-split-squat', sets: 3, reps: '10 / side · 3 s down', load: PACK_11, superset: 'a', note: 'Last 2 reps should be hard. Shorten the range if the groin pulls.' },
+          { ex: 'kb-row', sets: 3, reps: '12 · left arm only', load: '16 kg', rest: 60, superset: 'a' },
+          { ex: 'kb-swing', sets: 3, reps: '15 · left hand', load: '16 kg', superset: 'b', note: 'Normal stance width.' },
+          { ex: 'calf-single', sets: 3, reps: '12 / side', load: '16 kg · left hand', rest: 45, superset: 'b' },
+          { ex: 'side-plank', sets: 2, hold: 45, perSide: true, superset: 'c' },
+          { ex: 'pogo-hops', sets: 2, reps: '25 contacts', rest: 45, superset: 'c' },
+        ],
+      },
+      NECK_8,
+    ],
+  },
+  {
+    id: '2026-12-17-run', date: '2026-12-17', title: 'Easy run + strides', kind: 'aerobic',
+    summary: '25 min easy, then 6 strides. Meetings from 9:00, so go first thing.',
+    blocks: [
+      run(25),
+      { title: 'Strides', items: [{ ex: 'strides', sets: 6, hold: 20, rest: 60, restLabel: 'Walk back', note: 'Skip them if the groin is sore rather than stiff.' }] },
+      ARM_10_ANYTIME,
+    ],
+  },
+  {
+    id: '2026-12-18-strength-b', date: '2026-12-18', title: 'Strength B', kind: 'strength',
+    summary: 'The last strength session before the holidays, so make it a good one. Clear until 9:00.',
+    blocks: [
+      WARM_UP_10,
+      ARM_10,
+      {
+        title: 'Strength B',
+        items: [
+          { ex: 'step-up', sets: 3, reps: '12 / side', load: PACK_11, superset: 'a' },
+          { ex: 'calf-single', sets: 3, reps: '12 / side', load: '16 kg · left hand', rest: 60, superset: 'a' },
+          { ex: 'kb-single-leg-rdl', sets: 3, reps: '10 / side', load: '16 kg', superset: 'b', note: 'Bell in the LEFT hand for both legs.' },
+          { ex: 'side-plank', sets: 2, hold: 45, perSide: true, rest: 45, superset: 'b' },
+          { ex: 'side-lying-adduction', sets: 2, reps: '10 / side', superset: 'c', note: 'Pain-free range on the right.' },
+          { ex: 'calf-bent-knee', sets: 2, reps: '15', rest: 30, superset: 'c' },
+        ],
+      },
+      NECK_8,
+    ],
+  },
+  {
+    id: '2026-12-19-travel', date: '2026-12-19', title: 'Travel day', kind: 'mobility',
+    summary: 'Flight to Durban at 10:25. No run. Ten minutes of hips before you leave, then walk around the airport rather than sitting.',
+    blocks: [
+      {
+        title: 'Mobility',
+        items: [
+          { ex: 'worlds-greatest-stretch', reps: '4 / side' },
+          { ex: 'hip-90-90', reps: '8' },
+          { ex: 'hip-flexor-stretch', hold: 45, perSide: true },
+          { ex: 'adductor-rockback', reps: '8 / side' },
+        ],
+      },
+      ARM_10_ANYTIME,
+    ],
+  },
+  {
+    id: '2026-12-20-long', date: '2026-12-20', title: 'Long run in Durban + check-in', kind: 'aerobic',
+    summary: '90 min easy, early, before the heat. Durban in December is hot and humid, so your heart rate will run 10–15 beats higher at the same pace. Go by the talk test, not the watch, and take more water than you think. Then the check-in: Cooper result, test scores, groin, arm, and what Christmas looks like.',
+    blocks: [
+      { title: 'Long run', items: [{ ex: 'trail-long-run', hold: 90 * 60, note: 'Trail if you can find one, flat beachfront promenade is fine. Out by 6:00. Cut to 75 min if it’s already hot.' }] },
+      ARM_10_ANYTIME,
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1621,7 +1707,7 @@ export const WEEKS: Week[] = [
   W(8, 'foundation', 'First benchmark', 'Cooper test on Thursday if the calf has settled. Three strength sessions. Long run up to 80 min.', ['4 runs: 30 + strides · Cooper test · 80 min trail · 30', 'Strides return', 'Strength A, B & C', 'Pogo hops back if the calf is loose'], { km: '26–30' }),
   W(9, 'foundation', 'Back on track', 'Back from being sick, team getaway Thu–Fri. Two strength sessions, the delayed Cooper test, and a 90 min long run if it feels good.', ['Strength A & B, with the arm isometrics inside the session', 'Tue: easy run + strides', 'Thu: team hike at Rusty Gate', 'Sat: Cooper test', 'Sun: 90 min trail', 'Book the physio'], { km: '22–28' }),
   W(10, 'foundation', 'Heavier pack, tests at last', 'Strength load goes up (+4 kg in the pack). Baseline tests on Friday, Cooper test on Saturday, 90 min easy on Sunday.', ['Strength A & B: heavier pack, arm isometrics at 40%', '4 runs: 25 + strides · 35 · Cooper · 90 min trail', 'Fri: baseline tests', 'Groin: adductor rock-backs in the warm-up, pain-free range'], { km: '28–32' }),
-  W(11, 'foundation', '90 minutes', 'Longest run yet: 90 min easy on trail.', ['4 runs', 'Sat: 90 min trail long run', 'Strength 2×'], { km: '32–35' }),
+  W(11, 'foundation', 'Last full week before the holidays', 'Strength on Wed and Fri around a workshop day and Saturday’s flight to Durban. 90 min easy on Sunday in the heat.', ['Strength A & B: pack load up only if last week left 3+ reps', '3 runs: 30 · 30 + strides · 90 min long', 'Sat: travel day', 'Durban heat: run by effort, early'], { km: '25–30' }),
   W(12, 'foundation', 'Holiday deload', 'Christmas week — keep moving, keep it light, enjoy it.', ['3 easy runs', 'Strength 1×', 'Family hikes count'], { km: '20–24', deload: true }),
   W(13, 'build', 'Quality returns', 'One quality session a week: Norwegian 4 × 4 min hard, 3 min easy.', ['1 × 4×4 intervals', '3 easy runs', 'Long run 1h40', 'Strength 2×'], { km: '34–38' }),
   W(14, 'build', 'Hill repeats', 'Swap intervals for hill repeats: strength-endurance for the climbs.', ['1 × hill repeats', '3 easy runs', 'Long run 1h50 with climbing', 'Strength 2×'], { km: '38–42' }),
