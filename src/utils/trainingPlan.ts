@@ -1705,7 +1705,7 @@ export const SESSIONS: Session[] = [
           { ex: 'rfe-split-squat', sets: 3, reps: '10 / side · 3 s down', load: 'bodyweight', superset: 'a', note: 'Add 2 reps a side if 10 felt easy.' },
           { ex: 'calf-single', sets: 3, reps: '15 / side', rest: 60, superset: 'a', note: 'On the edge of a step, fingertip on the wall.' },
           { ex: 'hip-thrust-single', sets: 3, reps: '10 / side', superset: 'b' },
-          { ex: 'adductor-squeeze', sets: 2, reps: '2 × 10 s', rest: 45, superset: 'b', note: 'Towel between the knees. Stiff is fine, a pull is not.' },
+          { ex: 'side-lying-adduction', sets: 2, reps: '10 / side', rest: 45, superset: 'b', note: 'Rest your head on the bottom arm: no weight through either arm. Top foot on the floor in front. Stiff is fine, a pull is not.' },
         ],
       },
       {
