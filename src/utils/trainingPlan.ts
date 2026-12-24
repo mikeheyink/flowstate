@@ -211,6 +211,18 @@ const EXERCISES: Exercise[] = [
     how: ['On your back, one foot planted, other leg straight or knee to chest.', 'Drive through the heel, lift the hips.', 'Pause, lower slowly.'],
   },
   {
+    id: 'hip-thrust-single', name: 'Single-leg hip thrust',
+    cue: 'Upper back on the bench, drive up until flat like a table',
+    how: ['Sit on the floor with your upper back against the side of a bench.', 'Plant one foot, lift the other leg.', 'Drive through the heel until hips and shoulders are level. Squeeze the glute for 1 s at the top.', 'Lower slowly. Arms just rest on the bench, so it is arm-free.'],
+    why: 'The big hip extensor for climbing, with nothing in your hands. More range and load than a floor bridge.',
+  },
+  {
+    id: 'incline-walk', name: 'Incline treadmill walk',
+    cue: 'Steepest incline, brisk, hands off the rails',
+    how: ['Set the incline to 12–15% (or the maximum).', 'Walk briskly enough to breathe hard but still talk.', 'Don’t hold the rails: let the legs do the work.'],
+    why: 'Climbing practice for the Drakensberg passes when there are no hills, with zero impact.',
+  },
+  {
     id: 'kb-floor-press', name: 'One-arm floor press',
     cue: 'Upper arm meets the floor, then press',
     how: ['Lie on the floor, knees bent, bell in one hand.', 'Lower until the upper arm touches the floor.', 'Press straight up, wrist stacked.'],
@@ -614,6 +626,15 @@ const ARM_10: Block = {
 };
 
 const ARM_10_ANYTIME: Block = { ...ARM_10, title: 'Right arm rehab · any time', anytime: true };
+
+// Week 12: golf flared the right biceps (21–22 Dec) and a one-handed swing
+// strained the outside of the left upper arm. Isometrics pause for a few days,
+// then restart gently.
+const ARM_12_ANYTIME: Block = {
+  title: 'Right arm rehab · any time',
+  anytime: true,
+  items: [{ ex: 'elbow-iso', sets: 3, hold: 30, rest: 30, note: 'Paused until Sun 27. Then 20% effort, only if pain stays at 2/10 or below. No golf.' }],
+};
 
 // Two reps left in the tank on 10 / side at 16 kg (week 9): right where it should
 // be, so the load goes up and the reps stay.
@@ -1661,6 +1682,60 @@ export const SESSIONS: Session[] = [
       ARM_10_ANYTIME,
     ],
   },
+  // ---- Week 12 · 21 Dec: holiday in Durban ------------------------------------
+  // Written Thu 24 Dec. Mon and Tue were golf: the right biceps got worse with
+  // every hole and he stopped after one hole on Tuesday; a fast one-handed swing
+  // then strained the outside of the LEFT upper arm. Two good runs earlier in the
+  // week. Hotel gym (no leg press, calf or adductor machine), so strength is
+  // bodyweight and arm-free. Calendar clear from the 25th.
+  {
+    id: '2026-12-24-gym', date: '2026-12-24', title: 'Hotel gym · legs, no arms', kind: 'strength',
+    summary: 'Done 24 Dec. The full version with step-ups ran closer to an hour, so this repeatable one drops them and the side plank, and fits 45 min. Bench and treadmill only, nothing held in the hands. Skip anything that hurts either arm.',
+    blocks: [
+      {
+        title: 'Warm-up',
+        items: [
+          { ex: 'brisk-walk', hold: 3 * 60, note: 'Treadmill or bike.' },
+          { ex: 'adductor-rockback', reps: '8 / side' },
+        ],
+      },
+      {
+        title: 'Legs',
+        items: [
+          { ex: 'rfe-split-squat', sets: 3, reps: '10 / side · 3 s down', load: 'bodyweight', superset: 'a', note: 'Add 2 reps a side if 10 felt easy.' },
+          { ex: 'calf-single', sets: 3, reps: '15 / side', rest: 60, superset: 'a', note: 'On the edge of a step, fingertip on the wall.' },
+          { ex: 'hip-thrust-single', sets: 3, reps: '10 / side', superset: 'b' },
+          { ex: 'adductor-squeeze', sets: 2, reps: '2 × 10 s', rest: 45, superset: 'b', note: 'Towel between the knees. Stiff is fine, a pull is not.' },
+        ],
+      },
+      {
+        title: 'Hops + core',
+        items: [
+          { ex: 'pogo-hops', sets: 2, reps: '25 contacts', superset: 'd' },
+          { ex: 'dead-bug', sets: 2, reps: '8 / side', rest: 30, superset: 'd', note: 'Arms on the floor if moving them hurts. Side plank is out until both shoulders are happy.' },
+        ],
+      },
+      { title: 'Finish', items: [{ ex: 'incline-walk', hold: 8 * 60 }] },
+    ],
+  },
+  {
+    id: '2026-12-25-run', date: '2026-12-25', title: 'Christmas: optional easy run', kind: 'aerobic',
+    summary: 'Optional. 30 min easy first thing before the day starts, or take the day off. Both are fine in a deload week.',
+    blocks: [run(30)],
+  },
+  {
+    id: '2026-12-26-run', date: '2026-12-26', title: 'Easy run', kind: 'aerobic',
+    summary: '45 min easy, early, before the heat. Talk test, not pace.',
+    blocks: [run(45)],
+  },
+  {
+    id: '2026-12-27-long', date: '2026-12-27', title: 'Long run + check-in', kind: 'aerobic',
+    summary: '75 min easy: shorter than last week because it’s a deload. Out by 6:00. Then the check-in: both arms, the groin, the physio booking, and the plan for the first week of January.',
+    blocks: [
+      { title: 'Long run', items: [{ ex: 'trail-long-run', hold: 75 * 60, note: 'Trail if you can find one, beachfront is fine. Take more water than you think.' }] },
+      ARM_12_ANYTIME,
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -1714,7 +1789,7 @@ export const WEEKS: Week[] = [
   W(9, 'foundation', 'Back on track', 'Back from being sick, team getaway Thu–Fri. Two strength sessions, the delayed Cooper test, and a 90 min long run if it feels good.', ['Strength A & B, with the arm isometrics inside the session', 'Tue: easy run + strides', 'Thu: team hike at Rusty Gate', 'Sat: Cooper test', 'Sun: 90 min trail', 'Book the physio'], { km: '22–28' }),
   W(10, 'foundation', 'Heavier pack, tests at last', 'Strength load goes up (+4 kg in the pack). Baseline tests on Friday, Cooper test on Saturday, 90 min easy on Sunday.', ['Strength A & B: heavier pack, arm isometrics at 40%', '4 runs: 25 + strides · 35 · Cooper · 90 min trail', 'Fri: baseline tests', 'Groin: adductor rock-backs in the warm-up, pain-free range'], { km: '28–32' }),
   W(11, 'foundation', 'Last full week before the holidays', 'Strength on Tue (evening) and Thu (early), runs on Mon, Wed and Fri, Saturday’s flight to Durban, then 90 min easy on Sunday in the heat.', ['Strength A & B: pack load up only if last week left 3+ reps', '4 runs: 30 · 30 · 25 + strides · 90 min long', 'Sat: travel day', 'Durban heat: run by effort, early'], { km: '25–30' }),
-  W(12, 'foundation', 'Holiday deload', 'Christmas week — keep moving, keep it light, enjoy it.', ['3 easy runs', 'Strength 1×', 'Family hikes count'], { km: '20–24', deload: true }),
+  W(12, 'foundation', 'Holiday deload', 'Christmas in Durban. Golf flared the right biceps and strained the left arm, so strength is legs-only and arm-free.', ['Hotel gym: legs, nothing held in the hands', 'Easy runs: 30 (optional) · 45 · 75 long', 'No golf, arm rehab paused until Sun', 'Book the physio for the first week of January'], { km: '20–24', deload: true }),
   W(13, 'build', 'Quality returns', 'One quality session a week: Norwegian 4 × 4 min hard, 3 min easy.', ['1 × 4×4 intervals', '3 easy runs', 'Long run 1h40', 'Strength 2×'], { km: '34–38' }),
   W(14, 'build', 'Hill repeats', 'Swap intervals for hill repeats: strength-endurance for the climbs.', ['1 × hill repeats', '3 easy runs', 'Long run 1h50 with climbing', 'Strength 2×'], { km: '38–42' }),
   W(15, 'build', 'Decision week', 'Long run of 2 h. Then choose SDR36 or GCU65 and enter.', ['1 quality session', 'Sat: 2 h trail long run', 'Distance decision + entry'], { km: '40–44' }),
@@ -1749,7 +1824,7 @@ export interface Milestone {
 export const MILESTONES: Milestone[] = [
   { id: 'calf-go', date: '2026-10-11', kind: 'test', title: 'Calf cleared', detail: '25 slow single-leg raises + 20 hops on the left, symptom-free → run-walk starts.' },
   { id: 'run-30', date: '2026-10-24', kind: 'run', title: '30 min continuous', detail: 'Easy pace, pain-free during and the next morning.' },
-  { id: 'physio', date: '2026-12-11', kind: 'health', title: 'Physio: right biceps + neck', detail: 'Still not booked. The arm is improving slowly (7 Dec), so it’s less urgent, but one assessment before curls start in January is worth it. Ask whether the neck could be feeding the arm pain, and for an ultrasound of the distal biceps.' },
+  { id: 'physio', date: '2027-01-05', kind: 'health', title: 'Physio: both arms + neck', detail: 'Now urgent. Golf on 21–22 Dec flared the right biceps badly, and a one-handed swing strained the outside of the left upper arm. Book for the first week of January, before curls start. Ask about the neck feeding the arm pain, and for an ultrasound of the right biceps. See a doctor sooner if the left arm gets weak lifting out to the side, bruises, tingles, or wakes you at night.' },
   { id: 'baseline', date: '2026-12-11', kind: 'test', title: 'Baseline tests', detail: 'Sitting-rising, balance, knee-to-wall, calf raises, side plank. Push-ups wait for the arm.' },
   { id: 'arm-curls', date: '2027-01-04', kind: 'health', title: 'Arm: light curls begin', detail: 'Moved back three times: the 22 Oct re-strain, the twins, then still sore at six weeks. Physio first. Only when there’s no pain at rest, isometrics are pain-free and lifting the twins is ≤2/10. Slow hammer curls at 2–4 kg, then palm-up curls and slow lowering.' },
   { id: 'arm-full', date: '2027-02-08', kind: 'health', title: 'Arm: hanging + pull-ups return', detail: 'Only after heavy slow curls and two-arm rows are pain-free with strength matching the left. No dead-hang contests before then.' },
