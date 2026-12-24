@@ -1705,7 +1705,7 @@ export const SESSIONS: Session[] = [
           { ex: 'rfe-split-squat', sets: 3, reps: '10 / side · 3 s down', load: 'bodyweight', superset: 'a', note: 'Add 2 reps a side if 10 felt easy.' },
           { ex: 'calf-single', sets: 3, reps: '15 / side', rest: 60, superset: 'a', note: 'On the edge of a step, fingertip on the wall.' },
           { ex: 'hip-thrust-single', sets: 3, reps: '10 / side', superset: 'b' },
-          { ex: 'side-lying-adduction', sets: 2, reps: '10 / side', rest: 45, superset: 'b', note: 'Rest your head on the bottom arm: no weight through either arm. Top foot on the floor in front. Stiff is fine, a pull is not.' },
+          { ex: 'side-lying-adduction', sets: 2, reps: '8 / side', rest: 45, superset: 'b', note: 'Rest your head on the bottom arm: no weight through either arm. Top foot on the floor in front. Stiff is fine, a pull is not.' },
         ],
       },
       {
@@ -1715,7 +1715,7 @@ export const SESSIONS: Session[] = [
           { ex: 'dead-bug', sets: 2, reps: '8 / side', rest: 30, superset: 'd', note: 'Arms on the floor if moving them hurts. Side plank is out until both shoulders are happy.' },
         ],
       },
-      { title: 'Finish', items: [{ ex: 'incline-walk', hold: 8 * 60 }] },
+      { title: 'Finish', items: [{ ex: 'incline-walk', hold: 6 * 60, note: 'Go longer if you have time: this is the climbing work.' }] },
     ],
   },
   {
